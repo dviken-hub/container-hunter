@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Container Hunter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="yard-panel">
+      <canvas id="gameCanvas" width="1120" height="720" aria-label="Container Hunter game canvas"></canvas>
+      <div class="hud-strip">
+        <div>
+          <span class="label">Time</span>
+          <strong id="timeReadout">0.0s</strong>
+        </div>
+        <div>
+          <span class="label">Distance</span>
+          <strong id="distanceReadout">0 m</strong>
+        </div>
+        <div>
+          <span class="label">Wrong clicks</span>
+          <strong id="wrongReadout">0</strong>
+        </div>
+        <div>
+          <span class="label">Containers checked</span>
+          <strong id="checkedReadout">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <div class="task-sheet">
+        <p class="sheet-kicker">Dispatch task</p>
+        <h1>Container Hunter</h1>
+        <div class="task-field">
+          <span>Find container</span>
+          <strong id="targetId">SCNA000000-0</strong>
+        </div>
+        <div class="task-notes">
+          <p>Drive close to read container IDs.</p>
+          <p>Click the matching ID banner to complete the search.</p>
+        </div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="assist-data">
+          <span>Session run</span>
+          <strong id="runReadout">Run 1 / 10</strong>
+        </div>
+        <label class="toggle-row">
+          <input id="assistToggle" type="checkbox">
+          <span>Assisted mode</span>
+        </label>
+        <div class="assist-data" id="assistData">
+          <span>Target distance</span>
+          <strong id="assistDistance">--</strong>
+        </div>
+        <button id="startButton" type="button">Start run</button>
+        <button id="restartButton" type="button">New session</button>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal" id="playerScreen">
+    <div class="modal-card">
+      <p class="sheet-kicker">New session</p>
+      <h2>Player name</h2>
+      <label class="name-field">
+        <span>Name</span>
+        <input id="playerNameInput" type="text" maxlength="24" autocomplete="name" placeholder="Player 1">
+      </label>
+      <button id="beginSessionButton" type="button">Begin session</button>
+    </div>
+  </div>
+
+  <div class="modal" id="introScreen" hidden>
+    <div class="modal-card">
+      <p class="sheet-kicker">Quick intro</p>
+      <h2>Confirm the find</h2>
+      <div class="intro-example">
+        <div class="intro-container">
+          <span></span>
+        </div>
+        <button class="intro-banner" type="button">^T SCNA008525-5</button>
+      </div>
+      <p class="intro-copy">When you are close enough to read IDs, click the paper ID banner, not the container body.</p>
+      <label class="toggle-row">
+        <input id="skipIntroCheckbox" type="checkbox">
+        <span>Don't show again</span>
+      </label>
+      <button id="continueIntroButton" type="button">Start session</button>
+    </div>
+  </div>
+
+  <div class="modal" id="endScreen" hidden>
+    <div class="modal-card">
+      <p class="sheet-kicker">Run complete</p>
+      <h2>Target found</h2>
+      <dl class="results-grid">
+        <div>
+          <dt>Time</dt>
+          <dd id="finalTime">0.0s</dd>
+        </div>
+        <div>
+          <dt>Distance driven</dt>
+          <dd id="finalDistance">0 m</dd>
+        </div>
+        <div>
+          <dt>Wrong clicks</dt>
+          <dd id="finalWrong">0</dd>
+        </div>
+        <div>
+          <dt>Containers checked</dt>
+          <dd id="finalChecked">0</dd>
+        </div>
+      </dl>
+      <button id="playAgainButton" type="button">Next run</button>
+    </div>
+  </div>
+
+  <div class="modal" id="sessionScreen" hidden>
+    <div class="modal-card session-card">
+      <p class="sheet-kicker">Session complete</p>
+      <h2>Run summary</h2>
+      <p class="summary-player" id="summaryPlayer">Player 1</p>
+      <div class="session-summary" id="sessionSummary"></div>
+      <button id="newSessionButton" type="button">New session</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
